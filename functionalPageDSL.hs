@@ -540,6 +540,8 @@ functionalPage =
         }
     ],
     -- Week 11
+    let funcCompSlides  = MkMaterial "Function (Machine) Composition slides" (websiteRootDir ++ "fp/slides/composition/")
+        dataTransSlides = MkMaterial "Data Transformations slides" (websiteRootDir ++ "fp/slides/datatrans/") in
     [ Entry
         { title = "Mock Test",
           spec = MockTest {test = noteLink "mock.pdf"},
@@ -555,12 +557,15 @@ functionalPage =
           spec =
             Lecture
               { slot = First,
-                slidesFile' = Left "2026-12-02",
-                lectureRecording = Nothing -- "https://mediasite.bris.ac.uk/Mediasite/Play/41f1261416714e4cb705dba6674ed55e1d"
+                slidesFile' = Right (External (websiteRootDir ++ "fp/slides/datatrans/")),
+                lectureRecording = Just "https://mediasite.bris.ac.uk/Mediasite/Play/0fc49267e1b04ecfa895a9c764e4227c1d"
               },
           materials =
             [ minSheet "https://forms.cloud.microsoft/e/jscNkH3f5Z"
             , code "DataTransTemplate.hs"
+            , code "DataTransLive.hs"
+            , funcCompSlides
+            , dataTransSlides
             ]
         },
       Entry
@@ -575,8 +580,8 @@ functionalPage =
             [            ]
         },
       sspMaterials
-        [ MkMaterial "Function (Machine) Composition slides" (websiteRootDir ++ "fp/slides/composition/")
-        , MkMaterial "Data Transformations slides" (websiteRootDir ++ "fp/slides/datatrans/")
+        [ funcCompSlides
+        , dataTransSlides
         ],
       Entry
         { title = "Advent of Code",
