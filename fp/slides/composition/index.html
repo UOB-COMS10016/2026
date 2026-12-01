@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title></title>
+    <link rel="stylesheet" href="dist/reveal.css" />
+    <link rel="stylesheet" href="dist/theme/beige.css" id="theme" />
+    <link rel="stylesheet" href="plugin/highlight/zenburn.css" />
+	<link rel="stylesheet" href="css/layout.css" />
+	<link rel="stylesheet" href="plugin/customcontrols/style.css">
+	<link rel="stylesheet" href="plugin/chalkboard/style.css">
+
+
+
+    <script defer src="dist/fontawesome/all.min.js"></script>
+
+	<script type="text/javascript">
+		var forgetPop = true;
+		function onPopState(event) {
+			if(forgetPop){
+				forgetPop = false;
+			} else {
+				parent.postMessage(event.target.location.href, "app://obsidian.md");
+			}
+        }
+		window.onpopstate = onPopState;
+		window.onmessage = event => {
+			if(event.data == "reload"){
+				window.document.location.reload();
+			}
+			forgetPop = true;
+		}
+
+		function fitElements(){
+			const itemsToFit = document.getElementsByClassName('fitText');
+			for (const item in itemsToFit) {
+				if (Object.hasOwnProperty.call(itemsToFit, item)) {
+					var element = itemsToFit[item];
+					fitElement(element,1, 1000);
+					element.classList.remove('fitText');
+				}
+			}
+		}
+
+		function fitElement(element, start, end){
+
+			let size = (end + start) / 2;
+			element.style.fontSize = `${size}px`;
+
+			if(Math.abs(start - end) < 1){
+				while(element.scrollHeight > element.offsetHeight){
+					size--;
+					element.style.fontSize = `${size}px`;
+				}
+				return;
+			}
+
+			if(element.scrollHeight > element.offsetHeight){
+				fitElement(element, start, size);
+			} else {
+				fitElement(element, size, end);
+			}		
+		}
+
+
+		document.onreadystatechange = () => {
+			fitElements();
+			if (document.readyState === 'complete') {
+				if (window.location.href.indexOf("?export") != -1){
+					parent.postMessage(event.target.location.href, "app://obsidian.md");
+				}
+				if (window.location.href.indexOf("print-pdf") != -1){
+					let stateCheck = setInterval(() => {
+						clearInterval(stateCheck);
+						window.print();
+					}, 250);
+				}
+			}
+	};
+
+
+        </script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides"><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Function (Machine) Composition
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Function Machines
+
+
+<div class="mermaid">
+flowchart LR
+  input{{"6"}} --> func["Add 3"] --> output{{"9"}}
+
+  
+
+</div>
+
+
+```Haskell
+add3 :: Int -> Int
+add3 x = x + 3
+```
+
+
+<div class="mermaid">
+flowchart LR
+  input2{{"2"}} --> func2["Mul 5"] --> output2{{"10"}}
+
+</div>
+
+
+```Haskell
+mul5 :: Int -> Int
+mul5 x = x * 5
+```
+</div>
+
+<aside class="notes"><ul>
+<li>A function machine is a visual representation of a function you may have come across when first learning about functions</li>
+<li>Each square box represents a function. <em>Highlight</em></li>
+<li>The hexagonal boxes show example inputs and corresponding outputs. <em>Highlight</em></li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Composing Function Machines
+
+<img src="Files/func-comp-mermaid-svgs/myFuncMachineComp.svg" alt="" style="object-fit: scale-down">
+
+
+
+
+<div class="mermaid">
+flowchart LR
+  input{{"6"}} --> myFuncMachine --> output{{"45"}}
+
+</div>
+
+
+```Haskell
+myFuncMachine :: Int -> Int
+myFuncMachine = add3 .> mul5
+```
+</div>
+
+<aside class="notes"><ul>
+<li>By putting two function machines together, we can make a new function machine</li>
+<li>We represent this new function machine with the square box labelled myFuncMachine</li>
+<li>We can also treat it as a black box (<em>highlight</em>), which just takes inputs and returns outputs without us knowing how it works</li>
+<li>If we give it 6, it returns 45 (<em>highlight</em>)</li>
+<li>Inside the box, we can see why: First, 6 is input to Add 3, which outputs 9. Then, 9 is input to Mul 5, which outputs 45 (<em>Highlight</em>)</li>
+<li>This idea of feeding the output of one function into another to make a new function, is called function composition</li>
+<li>We have a range of options for composing functions in Haskell, but in this lecture we&#39;ve created a new operator from scratch</li>
+<li>We&#39;ll see how we can define it soon, but for now let&#39;s just use it</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Composing between types
+
+
+<img src="Files/func-comp-mermaid-svgs/compBetweenTypesFM.svg" alt="" style="width: 500px; object-fit: fill">
+
+<img src="Files/func-comp-mermaid-svgs/compBetweenTypesCorrespondence.svg" alt="" style="width: 500px; object-fit: fill">
+
+```Haskell
+roundsTo10 :: Float -> Bool
+roundsTo10 = round .> (== 10)
+```
+</div>
+
+<aside class="notes"><ul>
+<li>In the last example, we only used <code>Int -&gt; Int</code> functions, but we can use any types we like, as long as they match up correctly</li>
+<li>This &#39;matching up&#39; is shown by the type correspondence diagram, with the flag boxes representing types, and the boxes around them representing a correspondence </li>
+<li>In this example, our new <code>roundsTo10</code> function takes a <code>Float</code> and returns a <code>Bool</code></li>
+<li>On the inside, we first convert the <code>Float</code> to an <code>Int</code> by rounding it (<em>highlight</em>), then check if that <code>Int</code> is equal to 10, returning a <code>Bool</code></li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Polymorphic composition
+
+<img src="Files/func-comp-mermaid-svgs/polymorphicFM.svg" alt="" style="width: 500px; object-fit: fill">
+
+
+<img src="Files/func-comp-mermaid-svgs/polymorphicTypeComp.svg" alt="" style="width: 500px; object-fit: fill">
+
+
+```Haskell
+(.>) :: (a -> b) -- eg. (Float -> Int)
+     -> (b -> c) -- eg. (Int   -> Bool)  
+     -> (a -> c) -- eg. (Float -> Bool)
+firstFunc .> secondFunc
+    = \input -> secondFunc (firstFunc input)
+```
+</div>
+
+<aside class="notes"><ul>
+<li>We can generalise further, using the type correspondences we just saw to make our composition polymorphic</li>
+<li>Each correspondence gets its own type variable. The <code>a</code>s match up with the <code>a</code>s, the <code>b</code>s match up with the <code>b</code>s, and the <code>c</code>s match up with the <code>c</code>s.</li>
+<li>Now we can finally define our polymorphic composition operator</li>
+<li>It needs to return a function, so we make one using a lambda</li>
+<li>The function&#39;s type is <code>a -&gt; c</code>, so this <code>input</code> variable has type <code>a</code>, and we need to return something of type <code>c</code></li>
+<li>We do that by following the function machine diagram. We take the input and we apply it to <code>firstFunc</code>. Then, we apply the result to <code>secondFunc</code>, giving us our final output of type <code>c</code> (<em>highlight</em>)</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Polymorphic Composition—Concrete Example
+```Haskell
+(.>) :: (a -> b) -- eg. (Float -> Int)
+     -> (b -> c) -- eg. (Int   -> Bool)  
+     -> (a -> c) -- eg. (Float -> Bool)
+firstFunc .> secondFunc
+    = \input -> secondFunc (firstFunc input)
+```
+
+```Haskell
+  roundsTo10 = round .> (== 10)
+--> {def .>, firstFunc = round, secondFunc = (==10)}
+  roundsTo10 = \input -> (== 10) (round input)
+--> {rearrange to make (==) infix}
+  roundsTo10 = \input -> (round input) == 10
+--> {rearrange to use function definition syntax}
+  roundsTo10 input = (round input) == 10
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" data-auto-animate-restart="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Chaining composition
+
+<img src="Files/mul5roundto10-nested.svg" alt="" style="width: 800px; object-fit: fill">
+
+
+<img src="Files/mul5roundto10-1step-flattened.svg" alt="" style="width: 600px; object-fit: fill">
+
+
+<img src="Files/mul5roundto10-blackbox.svg" alt="" style="width: 600px; object-fit: fill">
+
+
+```Haskell
+mul5RoundsTo10 :: Float -> Bool
+mul5RoundsTo10 = (* 5) .> round .> (== 10)
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Chaining composition
+
+<img src="Files/mul5roundto10-flat.svg" alt="" style="width: 800px; object-fit: fill">
+
+
+```Haskell
+mul5RoundsTo10 :: Float -> Bool
+mul5RoundsTo10 = (* 5) .> round .> (== 10)
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Composing forwards and backwards
+
+Forwards
+```Haskell
+(.>) :: (a -> b) -- First function
+     -> (b -> c) -- Second function
+     -> (a -> c) -- Combined function
+firstFunc .> secondFunc
+    = \input -> secondFunc (firstFunc input)
+```
+
+Backwards
+```Haskell
+(.) :: (b -> c) -- Second function
+    -> (a -> b) -- First function
+    -> (a -> c) -- Combined function
+secondFunc . firstFunc
+    = \input -> secondFunc (firstFunc input)
+-- Notice: f . g = \x -> f (g x)
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Composition Direction Comparison
+
+```Haskell
+mul5RoundsTo10Fwd = (* 5) .> round .> (== 10)
+
+mul5RoundsTo10Bwd = (== 10) . round . (* 5)
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Using forward composition
+`(.)` is defined in the Prelude and is therefore more common. `(.>)` isn't, but you can quickly define it yourself:
+
+```Haskell
+infixl 9 .>
+(.>) = flip (.)
+```
+
+Or you can use the [`flow`](https://hackage.haskell.org/package/flow) library on hackage
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Summary
+
+- We can treat function composition like putting together a pipeline of function machines
+- We can compose forwards...
+```Haskell
+(.>) :: (a -> b) -> (b -> c) -> (a -> c)
+```
+- Or backwards...
+```Haskell
+(.) :: (b -> c) -> (a -> b) -> (a -> c)
+```
+- To build concise functions:
+```Haskell
+mul5RoundsTo10Fwd = (* 5) .> round .> (== 10)
+```
+</div></script></section></div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script src="plugin/zoom/zoom.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/math/math.js"></script>
+	<script src="plugin/mermaid/mermaid.js"></script>
+	<script src="plugin/chart/chart.min.js"></script>
+	<script src="plugin/chart/plugin.js"></script>
+	<script src="plugin/customcontrols/plugin.js"></script>
+	<script src="plugin/chalkboard/plugin.js"></script>
+
+    <script>
+      function extend() {
+        var target = {};
+        for (var i = 0; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (source.hasOwnProperty(key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      }
+
+	  function isLight(color) {
+		let hex = color.replace('#', '');
+
+		// convert #fff => #ffffff
+		if(hex.length == 3){
+			hex = `${hex[0]}${hex[0]}${hex[1]}${hex[1]}${hex[2]}${hex[2]}`;
+		}
+
+		const c_r = parseInt(hex.substr(0, 2), 16);
+		const c_g = parseInt(hex.substr(2, 2), 16);
+		const c_b = parseInt(hex.substr(4, 2), 16);
+		const brightness = ((c_r * 299) + (c_g * 587) + (c_b * 114)) / 1000;
+		return brightness > 155;
+	}
+
+	var bgColor = getComputedStyle(document.documentElement).getPropertyValue('--r-background-color').trim();
+	var isLight = isLight(bgColor);
+
+	if(isLight){
+		document.body.classList.add('has-light-background');
+	} else {
+		document.body.classList.add('has-dark-background');
+	}
+
+      // default options to init reveal.js
+      var defaultOptions = {
+        controls: true,
+        progress: true,
+        history: true,
+        center: true,
+        transition: 'default', // none/fade/slide/convex/concave/zoom
+        plugins: [
+          RevealMarkdown,
+          RevealHighlight,
+          RevealZoom,
+          RevealNotes,
+          RevealMath.MathJax3,
+		  RevealMermaid,
+		  RevealChart,
+		  RevealCustomControls,
+		  RevealChalkboard, 
+        ],
+
+
+    	allottedTime: 120 * 1000,
+
+		mathjax3: {
+			mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',
+		},
+		markdown: {
+		  gfm: true,
+		  mangle: true,
+		  pedantic: false,
+		  smartLists: false,
+		  smartypants: false,
+		},
+
+		mermaid: {
+			theme: isLight ? 'default' : 'dark',
+		},
+
+		customcontrols: {
+			controls: [
+				{ icon: '<i class="fa fa-pen-square"></i>',
+				title: 'Toggle chalkboard (B)',
+				action: 'RevealChalkboard.toggleChalkboard();'
+				},
+				{ icon: '<i class="fa fa-pen"></i>',
+				title: 'Toggle notes canvas (C)',
+				action: 'RevealChalkboard.toggleNotesCanvas();'
+				},
+			]
+		},
+      };
+
+      // options from URL query string
+      var queryOptions = Reveal().getQueryHash() || {};
+
+      var options = extend(defaultOptions, {"width":960,"height":700,"margin":0.04,"controls":true,"progress":true,"slideNumber":false,"transition":"slide","transitionSpeed":"default"}, queryOptions);
+    </script>
+
+    <script>
+      Reveal.initialize(options);
+    </script>
+  </body>
+
+  <!-- created with Advanced Slides -->
+</html>

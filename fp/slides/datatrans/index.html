@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title></title>
+    <link rel="stylesheet" href="dist/reveal.css" />
+    <link rel="stylesheet" href="dist/theme/beige.css" id="theme" />
+    <link rel="stylesheet" href="plugin/highlight/zenburn.css" />
+	<link rel="stylesheet" href="css/layout.css" />
+	<link rel="stylesheet" href="plugin/customcontrols/style.css">
+	<link rel="stylesheet" href="plugin/chalkboard/style.css">
+
+
+
+    <script defer src="dist/fontawesome/all.min.js"></script>
+
+	<script type="text/javascript">
+		var forgetPop = true;
+		function onPopState(event) {
+			if(forgetPop){
+				forgetPop = false;
+			} else {
+				parent.postMessage(event.target.location.href, "app://obsidian.md");
+			}
+        }
+		window.onpopstate = onPopState;
+		window.onmessage = event => {
+			if(event.data == "reload"){
+				window.document.location.reload();
+			}
+			forgetPop = true;
+		}
+
+		function fitElements(){
+			const itemsToFit = document.getElementsByClassName('fitText');
+			for (const item in itemsToFit) {
+				if (Object.hasOwnProperty.call(itemsToFit, item)) {
+					var element = itemsToFit[item];
+					fitElement(element,1, 1000);
+					element.classList.remove('fitText');
+				}
+			}
+		}
+
+		function fitElement(element, start, end){
+
+			let size = (end + start) / 2;
+			element.style.fontSize = `${size}px`;
+
+			if(Math.abs(start - end) < 1){
+				while(element.scrollHeight > element.offsetHeight){
+					size--;
+					element.style.fontSize = `${size}px`;
+				}
+				return;
+			}
+
+			if(element.scrollHeight > element.offsetHeight){
+				fitElement(element, start, size);
+			} else {
+				fitElement(element, size, end);
+			}		
+		}
+
+
+		document.onreadystatechange = () => {
+			fitElements();
+			if (document.readyState === 'complete') {
+				if (window.location.href.indexOf("?export") != -1){
+					parent.postMessage(event.target.location.href, "app://obsidian.md");
+				}
+				if (window.location.href.indexOf("print-pdf") != -1){
+					let stateCheck = setInterval(() => {
+						clearInterval(stateCheck);
+						window.print();
+					}, 250);
+				}
+			}
+	};
+
+
+        </script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides"><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Data Transformations
+</div>
+
+<aside class="notes"><p>eTags: Data Transformations</p>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count Words Example
+
+```Haskell
+countWords :: String -> Int
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count words (Attempt #1)
+
+```Haskell
+countWords :: String -> Int
+countWords (' ':cs) = 1 + countWords cs
+countWords ""       = 1
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count words (Attempt #1)
+
+```Haskell
+countWords :: String -> Int
+countWords (' ':cs) = 1 + countWords cs
+countWords ""       = 1
+```
+
+```Haskell
+ghci> countWords "Hello, world!"
+2
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count words (Attempt #1)
+
+```Haskell
+countWords :: String -> Int
+countWords (' ':cs) = 1 + countWords cs
+countWords ""       = 1
+```
+
+```Haskell
+ghci> countWords "Hello, world!"
+2
+```
+
+But what about other kinds of whitespace?
+
+```Haskell
+ghci> countWords "Hello, world!\nIt's me!"
+3
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" data-auto-animate-restart="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count words (Attempt #2)
+
+```Haskell
+countWords :: String -> Int
+countWords "" = 1
+countWords (c:cs)
+  | isSpace c = 1 + countWords cs
+  | otherwise = countWords cs
+```
+
+```Haskell
+ghci> countWords "Hello, world!"
+2
+ghci> countWords "Hello, world!\nIt's me!"
+4
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count words (Attempt #2)
+
+```Haskell
+countWords :: String -> Int
+countWords "" = 1
+countWords (c:cs)
+  | isSpace c = 1 + countWords cs
+  | otherwise = countWords cs
+```
+
+But what if we give an empty string? Or add extra spaces?
+
+```
+ghci> countWords ""
+1
+ghci> countWords "Hello, world! "
+3
+```
+
+This is getting very tedious.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" data-auto-animate-restart="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count words (Attempt #3)
+</div>
+
+<aside class="notes"><p>Counting the words in a raw string is annoying, because it lacks any structural separation of words, it&#39;s just a series of characters. If we could somehow take the string and <em>transform</em> it to give it that structural separation, it would be a lot easier. Luckily, we have just such a function in the prelude, called words.</p>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count words (Attempt #3)
+
+Prelude function: 
+
+```haskell
+words :: String -> [String]
+```
+
+```Haskell
+ghci> words ""
+[]
+
+ghci> words "Hello, world!"
+["Hello,","world!"]
+
+ghci> words "Hello, world!   "
+["Hello,","world!"]
+
+ghci> words "Hello, world!\nIt's me!"
+["Hello,","world!","It's","me!"]
+```
+</div>
+
+<aside class="notes"><p>It takes a string and returns a list of strings, where every element of the list is a single word (plus adjacent punctuation). Now we don&#39;t have to deal with the individual strings/characters, we just need to find the length of the list to find the number of words. The <em>structure</em> of the list is all we need.</p>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count words (Attempt #3)
+
+```haskell
+words :: String -> [String]
+```
+
+```haskell
+length :: [a] -> Int
+```
+
+```Haskell
+ghci> words ""
+[]
+
+ghci> words "Hello, world!"
+["Hello,","world!"]
+
+ghci> words "Hello, world!   "
+["Hello,","world!"]
+
+ghci> words "Hello, world!\nIt's me!"
+["Hello,","world!","It's","me!"]
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count words (Attempt #3)
+
+```haskell
+words      :: String -> [String]
+length     ::           [a     ] -> Int
+countWords :: String ->             Int
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count words (Attempt #3)
+
+```haskell
+words      :: String -> [String]
+length     ::           [a     ] -> Int
+countWords :: String ->             Int
+```
+
+```Haskell
+(.>)       :: (a -> b)
+           -> (     b -> c)
+           -> (a ->      c)
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count words (Attempt #3)
+
+```haskell
+words      :: String -> [String]
+length     ::           [a     ] -> Int
+countWords :: String ->             Int
+```
+
+```Haskell
+(.>)       :: (a -> b)
+           -> (     b -> c)
+           -> (a ->      c)
+```
+
+```Haskell
+countWords = words .> length
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count words (Attempt #3)
+
+```haskell
+words      :: String -> [String]
+length     ::           [a     ] -> Int
+countWords :: String ->             Int
+```
+
+```Haskell
+(.>)       :: (a -> b)
+           -> (     b -> c)
+           -> (a ->      c)
+```
+
+```Haskell
+countWords = words .> length
+```
+
+```Haskell
+ghci> words "Hello, world!\nIt's me!  "
+["Hello,","world!","It's","me!"]
+
+ghci> countWords "Hello, world!\nIt's me!  "
+4
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" data-auto-animate-restart="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count paragraphs
+
+```Haskell
+countParagraphs :: String -> Int
+```
+
+```Haskell
+ghci> countParagraphs "Para 1\n  Para 2\n\n\n  Para 3"
+3
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count paragraphs
+
+```Haskell
+countParagraphs :: String -> Int
+```
+
+```Haskell
+ghci> countParagraphs "Para 1\n  Para 2\n\n\n  Para 3"
+3
+```
+
+```Haskell
+words  :: String -> [String]
+lines  :: String -> [String]
+length :: [a] -> Int
+map    :: (a -> b) -> [a] -> [b]
+filter :: (a -> Bool) -> [a] -> [a]
+(.>)   :: (a -> b) -> (b -> c) -> (a -> c)
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count paragraphs
+
+```Haskell
+words  :: String -> [String]
+lines  :: String -> [String]
+length :: [a] -> Int
+map    :: (a -> b) -> [a] -> [b]
+filter :: (a -> Bool) -> [a] -> [a]
+(.>)   :: (a -> b) -> (b -> c) -> (a -> c)
+```
+
+```Haskell
+countParagraphs :: String -> Int
+countParagraphs     -- String, unstructured
+  =  lines          -- [String], list of lines
+  .> filter (/= "") -- [String], list of paragraphs (non-empty lines)
+  .> length         -- Int, number of paragraphs
+```
+</div>
+
+<aside class="notes"><p>We could count newline characters, but what about edge cases where there are multiple in a row? We&#39;d probably need to keep track of some extra state as we traverse the string. It&#39;s starting to sound tedious again. Let&#39;s add some structure instead using <code>lines</code>.</p>
+<p>Here, if a line doesn&#39;t contain any text, then it&#39;s not a paragraph, so we filter those out with <code>filter (/= &quot;&quot;)</code>. Then we&#39;re left with only lines which contain text, which we consider to be paragraphs, and we count how many there are.</p>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Count paragraphs
+
+
+
+
+
+
+<img src="Files/func-comp-mermaid-svgs/flattenedComp.svg" alt="" style="width: 800px; object-fit: fill">
+
+
+```Haskell
+countParagraphs :: String -> Int
+countParagraphs     -- String, unstructured
+  =  lines          -- [String], list of lines
+  .> filter (/= "") -- [String], list of paragraphs (non-empty lines)
+  .> length         -- Int, number of paragraphs
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" data-auto-animate-restart="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Word count of the longest paragraph
+
+```Haskell
+maxWordCountPerPara :: String -> Int
+```
+
+```Haskell
+ghci> maxWordCountPerPara "Short paragraph\n  This parapgraph has 5 words.\n\n\n  This has 3."
+5
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Word count of the longest paragraph
+
+```Haskell
+maxWordCountPerPara :: String -> Int
+```
+
+```Haskell
+ghci> maxWordCountPerPara "Short paragraph\n  This parapgraph has 5 words.\n\n\n  This has 3."
+5
+```
+
+
+```Haskell
+words   :: String -> [String]
+lines   :: String -> [String]
+length  :: [a] -> Int
+map     :: (a -> b) -> [a] -> [b]
+filter  :: (a -> Bool) -> [a] -> [a]
+(.>)    :: (a -> b) -> (b -> c) -> (a -> c)
+maximum :: Ord a => [a] -> a
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Word count of the longest paragraph
+
+```Haskell
+words   :: String -> [String]
+lines   :: String -> [String]
+length  :: [a] -> Int
+map     :: (a -> b) -> [a] -> [b]
+filter  :: (a -> Bool) -> [a] -> [a]
+(.>)    :: (a -> b) -> (b -> c) -> (a -> c)
+maximum :: Ord a => [a] -> a
+```
+
+```Haskell
+maxWordCountPerPara :: String -> Int
+maxWordCountPerPara -- String,     unstructured
+  =  lines          -- [String],   list of lines
+  .> filter (/= "") -- [String],   list of paragraphs (non-empty lines)
+  .> map words      -- [[String]​], list of paras, each para as a list of words
+  .> map length     -- [Int],      list of paragraph word counts 
+  .> maximum        -- Int,        largest paragraph word count
+```
+</div>
+
+<aside class="notes"><p>This would be even more tedious and stateful than the previous examples, but once again we can add structure!</p>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Get the N most used words
+This example is adapted from Chapter 1 of Richard Bird's [Thinking Functionally with Haskell](https://www.cambridge.org/core/books/thinking-functionally-with-haskell/79F91D976F0C7229082325B41824EBBC)
+
+```Haskell
+mostCommonWords :: Int -> String -> [(String, Int)]
+mostCommonWords n                -- String
+  =  map toLower                 -- String, ignore case  
+  .> words                       -- [String]
+  .> map dropTrailingPunctuation -- [String]
+  .> filter (/= "")              -- [String], in case any 'words' were just punctuation                         
+  .> sort                        -- [String], all occurrences of the same word now next to each other to prepare for `group`
+  .> group                       -- [[String]​], group same words together in their own lists
+  .> map countOccurrences        -- [(String, Int)], for each list of the same word, get the word and its frequency
+  .> sortOn (snd .> negate)      -- [(String, Int)], sorted by descending count
+  .> take n                      -- [(String, Int)]
+    where
+      dropTrailingPunctuation :: String -> String
+      dropTrailingPunctuation = dropWhileEnd isPunctuation
+
+      countOccurrences :: [String] -> (String, Int)
+      countOccurrences occurrences
+        = (head occurrences, length occurrences)
+```
+</div>
+
+<aside class="notes"><p>Left as an exercise for the viewer/example of the power of data transformations</p>
+</aside></script></section></div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script src="plugin/zoom/zoom.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/math/math.js"></script>
+	<script src="plugin/mermaid/mermaid.js"></script>
+	<script src="plugin/chart/chart.min.js"></script>
+	<script src="plugin/chart/plugin.js"></script>
+	<script src="plugin/customcontrols/plugin.js"></script>
+	<script src="plugin/chalkboard/plugin.js"></script>
+
+    <script>
+      function extend() {
+        var target = {};
+        for (var i = 0; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (source.hasOwnProperty(key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      }
+
+	  function isLight(color) {
+		let hex = color.replace('#', '');
+
+		// convert #fff => #ffffff
+		if(hex.length == 3){
+			hex = `${hex[0]}${hex[0]}${hex[1]}${hex[1]}${hex[2]}${hex[2]}`;
+		}
+
+		const c_r = parseInt(hex.substr(0, 2), 16);
+		const c_g = parseInt(hex.substr(2, 2), 16);
+		const c_b = parseInt(hex.substr(4, 2), 16);
+		const brightness = ((c_r * 299) + (c_g * 587) + (c_b * 114)) / 1000;
+		return brightness > 155;
+	}
+
+	var bgColor = getComputedStyle(document.documentElement).getPropertyValue('--r-background-color').trim();
+	var isLight = isLight(bgColor);
+
+	if(isLight){
+		document.body.classList.add('has-light-background');
+	} else {
+		document.body.classList.add('has-dark-background');
+	}
+
+      // default options to init reveal.js
+      var defaultOptions = {
+        controls: true,
+        progress: true,
+        history: true,
+        center: true,
+        transition: 'default', // none/fade/slide/convex/concave/zoom
+        plugins: [
+          RevealMarkdown,
+          RevealHighlight,
+          RevealZoom,
+          RevealNotes,
+          RevealMath.MathJax3,
+		  RevealMermaid,
+		  RevealChart,
+		  RevealCustomControls,
+		  RevealChalkboard, 
+        ],
+
+
+    	allottedTime: 120 * 1000,
+
+		mathjax3: {
+			mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',
+		},
+		markdown: {
+		  gfm: true,
+		  mangle: true,
+		  pedantic: false,
+		  smartLists: false,
+		  smartypants: false,
+		},
+
+		mermaid: {
+			theme: isLight ? 'default' : 'dark',
+		},
+
+		customcontrols: {
+			controls: [
+				{ icon: '<i class="fa fa-pen-square"></i>',
+				title: 'Toggle chalkboard (B)',
+				action: 'RevealChalkboard.toggleChalkboard();'
+				},
+				{ icon: '<i class="fa fa-pen"></i>',
+				title: 'Toggle notes canvas (C)',
+				action: 'RevealChalkboard.toggleNotesCanvas();'
+				},
+			]
+		},
+      };
+
+      // options from URL query string
+      var queryOptions = Reveal().getQueryHash() || {};
+
+      var options = extend(defaultOptions, {"width":960,"height":700,"margin":0.04,"controls":true,"progress":true,"slideNumber":false,"transition":"slide","transitionSpeed":"default"}, queryOptions);
+    </script>
+
+    <script>
+      Reveal.initialize(options);
+    </script>
+  </body>
+
+  <!-- created with Advanced Slides -->
+</html>
