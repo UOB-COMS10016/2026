@@ -8,7 +8,7 @@ build-depends: base, containers
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE OverloadedRecordDot #-}
 {-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
--- {-# OPTIONS_GHC -Wincomplete-patterns #-}
+{-# OPTIONS_GHC -Wincomplete-patterns #-}
 
 {-# HLINT ignore "Evaluate" #-}
 
@@ -28,7 +28,7 @@ main = do
 config :: Config
 config =
   MkConfig
-    { currentWeek = 11,
+    { currentWeek = 12,
       activityNum = 8,
       columnNum = 4,
       title = "FUNCTIONAL PROGRAMMING",
@@ -560,6 +560,7 @@ functionalPage =
               },
           materials =
             [ minSheet "https://forms.cloud.microsoft/e/jscNkH3f5Z"
+            , code "DataTransTemplate.hs"
             ]
         },
       Entry
@@ -573,11 +574,18 @@ functionalPage =
           materials =
             [            ]
         },
-        sspMaterials $ map
-              note'
-              [ "mock.pdf"
-              --, "mock-answers.pdf"
-              ],
+      sspMaterials
+        [ MkMaterial "Function (Machine) Composition slides" "/fp/slides/composition/"
+        , MkMaterial "Data Transformations slides" "/fp/slides/datatrans/"
+        ],
+      Entry
+        { title = "Advent of Code",
+          spec = NotesExtra { link = "https://adventofcode.com/" },
+          materials =
+            [ external "Advent of Code" "https://adventofcode.com/"
+            , external "Jess' Advent of Code 2026 repo" "https://github.com/ratherforky/advent-of-code-2026"
+            ]
+        },
       Entry
         { title = "Monads",
           spec = Worksheet "sheet09.pdf",
@@ -586,6 +594,18 @@ functionalPage =
     ],
     -- Week 12/revision week
     [
+      Entry
+        { title = "Why FP Matters in Financial Markets",
+          spec =
+            GuestLecture
+              { slot = Other "Tues 15:00-16:00<br/>CHEM BLDG LT1",
+                slidesFile' = Right (BBCode "Why-FP-Matters-in-Financial-Markets-Outline.pdf"),
+                lectureRecording = Nothing -- "https://mediasite.bris.ac.uk/Mediasite/Play/41f1261416714e4cb705dba6674ed55e1d"
+              },
+          materials =
+            [ code "Why-FP-Matters-in-Financial-Markets-Outline.pdf"
+            ]
+        }
       --   Entry
       --     { title = "Mock Test Walkthrough"
       --     , spec =
@@ -659,6 +679,19 @@ entryToCategory (Entry _ details materials) = case details of
             then "Materials"
             else ""
       }
+  GuestLecture {..} ->
+    MkCat
+      { title = "Guest Lecture",
+        colour = "#CCCFFF",
+        counter = False,
+        slidesLinkName = case lectureRecording of
+          Just _ -> "Lecture Recording"
+          _ -> "",
+        materialLinkName =
+          if not (null materials)
+            then "Materials"
+            else ""
+      }
   LectureExtra {..} ->
     MkCat
       { title = "Bonus Lecture",
@@ -702,7 +735,7 @@ entryToCategory (Entry _ details materials) = case details of
         slidesLinkName = "",
         materialLinkName = "Materials"
       }
-  NotesExtra ->
+  NotesExtra {} ->
     MkCat
       { title = "Bonus Material",
         colour = "#94e5bf",
@@ -751,6 +784,7 @@ isLectureCategory :: EntrySpec -> Bool
 isLectureCategory x = case x of
   Lectures {} -> True
   Lecture {} -> True
+  GuestLecture {} -> True
   NotesExtra {} -> True
   LectureExtra {} -> True
   SSPMaterials {} -> True
@@ -794,8 +828,12 @@ entryToActivity catDict entry@(Entry {title, spec, materials}) =
           First -> "Tues 15:00-17:00<br/>CHEM BLDG LT1"
           Second -> "Thur 15:00-16:00<br/>CHEM BLDG LT1"
           Other s -> s
+        GuestLecture {slot} -> case slot of
+          First -> "Tues 15:00-17:00<br/>CHEM BLDG LT1"
+          Second -> "Thur 15:00-16:00<br/>CHEM BLDG LT1"
+          Other s -> s
         LectureExtra {} -> "(optional)"
-        NotesExtra -> "(optional)"
+        NotesExtra {} -> "(optional)"
         Coursework {..} -> "Deadline: " ++ deadline
         FormativePractical {} -> ""
         MockTest {} -> "in your own time"
@@ -814,8 +852,10 @@ entryToActivity catDict entry@(Entry {title, spec, materials}) =
         FormativePractical {file} -> courseworkLink file
         LectureExtra {videoLink} -> videoLink
         Lecture {slidesFile'} -> either notYetImplemented slidesPathToUrl slidesFile'
+        GuestLecture {slidesFile'} -> either notYetImplemented slidesPathToUrl slidesFile'
         MockTest {test} -> test
-        _ -> "",
+        NotesExtra {link} -> link
+        _ -> "/",
       slidesURL = case spec of
         Coursework {submissionLink} -> submissionLink
         Lecture {lectureRecording} -> case lectureRecording of
@@ -867,13 +907,18 @@ data EntrySpec
         slidesFile' :: Either DateString SlidesPath,
         lectureRecording :: Maybe URL
       }
+  | GuestLecture
+      { slot :: Slot,
+        slidesFile' :: Either DateString SlidesPath,
+        lectureRecording :: Maybe URL
+      }
   | LectureExtra {videoLink :: String}
   | SSPMaterials
   | SetupLab {setupLink :: URL}
   | Worksheet {file :: String}
   | WorksheetBonus {file :: String}
   | History
-  | NotesExtra
+  | NotesExtra {link :: URL}
   | Coursework
       { instructions :: String,
         submissionLink :: URL,
