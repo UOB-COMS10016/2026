@@ -1,4 +1,4 @@
-const currentWeek   = 10;
+const currentWeek   = 11;
 const activityNum   = 8;
 const columnNum     = 4;
 const title         = "FUNCTIONAL PROGRAMMING";
@@ -25,7 +25,9 @@ var categories = [
 ["6","Formative Practical","#EEEEDD","1","","Materials",],
 ["7","Bonus Worksheet","#EEEEDD","1","","Materials",],
 ["8","Bonus Lecture","#D8CCFF","0","","",],
-["9","Lecture","#CCCFFF","0","","Materials",],
+["9","Mock Test","#EEEEDD","0","","Materials",],
+["10","Lecture","#CCCFFF","0","","Materials",],
+["11","Lecture","#CCCFFF","0","","",],
 
 ];
 
@@ -103,13 +105,21 @@ const activities = [
 ["0","","","","","0","0",],
 ["7","(optional)","Monoids","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheetBonus2.pdf","","142","5",],
 ["0","","","","","0","0",],
-["9","Tues 15:00-17:00<br/>CHEM BLDG LT1","Monad Power Scaling","501.html?d=2026-11-25","","147","2",],
-["9","Thur 15:00-16:00<br/>CHEM BLDG LT1","Monads cont.","501.html?d=2026-11-27","","149","2",],
-["4","Wed 9:00-11:00<br/>MVB2.11/2.34/1.15","IO","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheet08.pdf","","151","2",],
+["2","Tues 15:00-17:00<br/>CHEM BLDG LT1","Monad Power Scaling","https://wayground.com/admin/presentation/61a1077bf56186001dc1301e","https://mediasite.bris.ac.uk/Mediasite/Play/e2f52f8f43b5499798f920ffb5bc7ff81d","147","4",],
+["2","Thur 15:00-16:00<br/>CHEM BLDG LT1","Monads cont.","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/code/MonadsLive.hs","https://mediasite.bris.ac.uk/Mediasite/Play/90bb17d062bf4700be4048e6fc6837c71d","151","3",],
+["4","Wed 9:00-11:00<br/>MVB2.11/2.34/1.15","IO","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheet08.pdf","","154","5",],
 ["0","","","","","0","0",],
 ["0","","","","","0","0",],
 ["0","","","","","0","0",],
-["7","(optional)","Maps, Tries, Sets, and Perfect Trees","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheetBonus3.pdf","","153","3",],
+["7","(optional)","Maps, Tries, Sets, and Perfect Trees","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheetBonus3.pdf","","159","5",],
+["9","in your own time","Mock Test","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/notes/mock.pdf","","164","1",],
+["10","Tues 15:00-17:00<br/>CHEM BLDG LT1","Programming as data transformation","501.html?d=2026-12-02","","165","1",],
+["11","Thur 15:00-16:00<br/>CHEM BLDG LT1","Mock Test (interactive quiz)","501.html?d=2026-12-04","","0","0",],
+["4","Wed 9:00-11:00<br/>MVB2.11/2.34/1.15","Monads","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheet09.pdf","","166","2",],
+["0","","","","","0","0",],
+["0","","","","","0","0",],
+["0","","","","","0","0",],
+["0","","","","","0","0",],
 ["0","","","","","0","0",],
 ["0","","","","","0","0",],
 ["0","","","","","0","0",],
@@ -287,13 +297,25 @@ const files = [
 ["146","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/answerBonus2Dyslexic.pdf","answerBonus2Dyslexic.pdf",],
 ["147","https://forms.cloud.microsoft/e/Q8rH5TSGCa","Minute Sheet",],
 ["148","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/code/MonadsTemplate.hs","MonadsTemplate.hs",],
-["149","https://forms.cloud.microsoft/e/fJHcHfLUsz","Minute Sheet",],
-["150","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/code/MonadsTemplate.hs","MonadsTemplate.hs",],
-["151","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheet08.pdf","sheet08.pdf",],
-["152","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheet08Dyslexic.pdf","sheet08Dyslexic.pdf",],
-["153","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/notes/DataMap.pdf","Data.Map",],
-["154","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheetBonus3.pdf","sheetBonus3.pdf",],
-["155","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheetBonus3Dyslexic.pdf","sheetBonus3Dyslexic.pdf",],
+["149","https://wayground.com/activity/admin/presentation/619be26fa9afb8001d4e68fa","Functor and Applicative Slides + Quiz",],
+["150","https://wayground.com/admin/presentation/61a1077bf56186001dc1301e","Monads Slides + Quiz",],
+["151","https://forms.cloud.microsoft/e/fJHcHfLUsz","Minute Sheet",],
+["152","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/code/MonadsTemplate.hs","MonadsTemplate.hs",],
+["153","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/code/MonadsLive.hs","MonadsLive.hs",],
+["154","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheet08.pdf","sheet08.pdf",],
+["155","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheet08Dyslexic.pdf","sheet08Dyslexic.pdf",],
+["156","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/answer08.pdf","answer08.pdf",],
+["157","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/answer08Dyslexic.pdf","answer08Dyslexic.pdf",],
+["158","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/code08.hs","code08.hs",],
+["159","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/notes/DataMap.pdf","Data.Map",],
+["160","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheetBonus3.pdf","sheetBonus3.pdf",],
+["161","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheetBonus3Dyslexic.pdf","sheetBonus3Dyslexic.pdf",],
+["162","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/answerBonus3.pdf","answerBonus3.pdf",],
+["163","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/answerBonus3Dyslexic.pdf","answerBonus3Dyslexic.pdf",],
+["164","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/notes/mock.pdf","mock.pdf",],
+["165","https://forms.cloud.microsoft/e/jscNkH3f5Z","Minute Sheet",],
+["166","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheet09.pdf","sheet09.pdf",],
+["167","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheet09Dyslexic.pdf","sheet09Dyslexic.pdf",],
 
 ];
 
