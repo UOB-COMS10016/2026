@@ -575,8 +575,8 @@ functionalPage =
             [            ]
         },
       sspMaterials
-        [ MkMaterial "Function (Machine) Composition slides" "/fp/slides/composition/"
-        , MkMaterial "Data Transformations slides" "/fp/slides/datatrans/"
+        [ MkMaterial "Function (Machine) Composition slides" (websiteRootDir ++ "fp/slides/composition/")
+        , MkMaterial "Data Transformations slides" (websiteRootDir ++ "fp/slides/datatrans/")
         ],
       Entry
         { title = "Advent of Code",
@@ -855,7 +855,7 @@ entryToActivity catDict entry@(Entry {title, spec, materials}) =
         GuestLecture {slidesFile'} -> either notYetImplemented slidesPathToUrl slidesFile'
         MockTest {test} -> test
         NotesExtra {link} -> link
-        _ -> "/",
+        _ -> websiteRootDir,
       slidesURL = case spec of
         Coursework {submissionLink} -> submissionLink
         Lecture {lectureRecording} -> case lectureRecording of
