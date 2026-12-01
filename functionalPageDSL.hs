@@ -513,14 +513,14 @@ functionalPage =
           spec =
             Lecture
               { slot = Second,
-                slidesFile' = Right (BBCode "MonadsLive.hs"),
+                slidesFile' = Right (BBCode "MonadsBP.hs"),
                 lectureRecording = Just "https://mediasite.bris.ac.uk/Mediasite/Play/90bb17d062bf4700be4048e6fc6837c71d"
               },
           materials =
             [ minSheet "https://forms.cloud.microsoft/e/fJHcHfLUsz"
             , code "MonadsTemplate.hs"
             , code "MonadsLive.hs"
-            -- , code "MonadsBP.hs"
+            , code "MonadsBP.hs"
             ]
         },
       sspMaterials
