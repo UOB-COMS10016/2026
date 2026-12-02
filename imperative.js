@@ -149,7 +149,7 @@ var activities = [
 ["10", "",                     "",                                 "", "", "0", "0"],
 ["0", "Mon 23/11/26<br/>10am-11am<br/>CHEM BLDG LT1",   "DESIGN", "https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/imperative/COMS10016_22.pdf", "https://mediasite.bris.ac.uk/Mediasite/Play/f205eea1d0014aa286f0bf98d613ee5f1d",  "112", "1"],
 ["10", "",                     "",                                 "", "", "0", "0"],
-["8", "<b>Submission Deadline</b><br/>Thu 03/12/26<br/>01:00pm UK time<hr/><b>Help Labs</b><br/>Mon 23/11/26<br/>Mon 30/11/26<br/>3pm-6pm<br/>MVB2.11/1.15", "", "", "0", "0"], 
+["8", "<b>Submission Deadline</b><br/>Fri 04/12/26<br/>12noon UK time<hr/><b>Help Labs</b><br/>Mon 23/11/26<br/>Mon 30/11/26<br/>3pm-6pm<br/>MVB2.11/1.15", "", "", "0", "0"], 
 ["10", "",                     "",                                 "", "", "0", "0"],
 ["0", "Mon 30/11/26<br/>10am-11am<br/>CHEM BLDG LT1", "LIBRARIES", "https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/imperative/COMS10016_23.pdf", "https://mediasite.bris.ac.uk/Mediasite/Play/3d51c01de15c41ad8a6492b99775bb981d",  "108", "3"],
 ["10", "",                     "",                                 "", "", "0", "0"],
