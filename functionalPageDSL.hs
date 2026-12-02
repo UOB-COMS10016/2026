@@ -594,7 +594,7 @@ functionalPage =
       Entry
         { title = "Monads",
           spec = Worksheet "sheet09.pdf",
-          materials = sheets 9 -- ++ answers 9
+          materials = sheets 9 ++ answers 9
         }
     ],
     -- Week 12/revision week
@@ -641,11 +641,11 @@ functionalPage =
         --   , spec = Worksheet "sheet09.pdf"
         --   , materials = []
         --   }
-      -- , Entry
-      --     { title = "Sheet of Death"
-      --     , spec = WorksheetBonus "sheetBonus4.pdf"
-      --     , materials = sheetsBonus 4 -- ++ answersBonus 4
-      --     }
+      , Entry
+          { title = "Sheet of Death"
+          , spec = WorksheetBonus "sheetBonus4.pdf"
+          , materials = sheetsBonus 4 ++ answersBonus 4
+          }
       ],
 
     -- Spare couple weeks of lectures, to make sure site doesn't break
