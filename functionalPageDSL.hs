@@ -549,8 +549,13 @@ functionalPage =
             map
               note'
               [ "mock.pdf"
-              --, "mock-answers.pdf"
+              , "mock-answers.pdf"
               ]
+        },
+      Entry
+        { title = "End of Unit Feedback",
+          spec = BlueFeedback {form = "https://go.blueja.io/CYYI4YnBcUCu11Ogfg7cDg"},
+          materials = []
         },
       Entry
         { title = "Programming as data transformation",
@@ -577,7 +582,9 @@ functionalPage =
                 lectureRecording = Nothing -- Just "https://"
               },
           materials =
-            [            ]
+            [ external "Interactive mock (account needed)" "https://wayground.com/activity/admin/quiz/65731f8e780ba044074ccc9b"
+            , note' "fp-interactive-mock-answers.pdf"
+            ]
         },
       sspMaterials
         [ funcCompSlides
@@ -783,6 +790,14 @@ entryToCategory (Entry _ details materials) = case details of
         slidesLinkName = "",
         materialLinkName = "Materials"
       }
+  BlueFeedback {form} ->
+    MkCat
+      { title = "Blue Feedback",
+        colour = "#8bb5d2",
+        counter = False,
+        slidesLinkName = "",
+        materialLinkName = ""
+      }
   _ -> blankCategory
 
 isLectureCategory :: EntrySpec -> Bool
@@ -860,6 +875,7 @@ entryToActivity catDict entry@(Entry {title, spec, materials}) =
         GuestLecture {slidesFile'} -> either notYetImplemented slidesPathToUrl slidesFile'
         MockTest {test} -> test
         NotesExtra {link} -> link
+        BlueFeedback {form} -> form
         _ -> websiteRootDir,
       slidesURL = case spec of
         Coursework {submissionLink} -> submissionLink
@@ -931,6 +947,7 @@ data EntrySpec
       }
   | FormativePractical {file :: String}
   | MockTest {test :: URL}
+  | BlueFeedback {form :: URL}
   | Blank
   deriving (Show, Eq)
 
