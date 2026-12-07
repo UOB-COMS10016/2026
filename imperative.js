@@ -163,7 +163,7 @@ var activities = [
 ["10", "",                     "",                                 "", "", "0", "0"],
 ["0", "Fri 04/12/26<br/>10am-11am<br/>CHEM BLDG LT1", "CORRECTNESS", "https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/imperative/COMS10016_25_OR.pdf", "https://mediasite.bris.ac.uk/Mediasite/Play/40295c2ae05c4abeb18672a60c925a7d1d",  "7", "1"],
 ["10", "",                     "",                                 "", "", "0", "0"],
-["13", "",                     "",                                 "", "", "0", "0"],
+["13", "in your own time",     "Sample Questions",      "https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/imperative/practice-questions.pdf", "", "0", "0"],
 
 //////////////////////
 // Old 2021 Code Start
