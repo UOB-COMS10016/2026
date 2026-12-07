@@ -32,7 +32,7 @@ var categories = [
 ["10", "",                   "#CCCCCC","0","",          "",              ], // multi-week empty
 ["11", "Setup Lab:",          "#CCCCCC","0","",          "",              ],
 ["12", "<br/><div align='center' style='color:#777777'>LECTURE-FREE WEEK</div>",   "#CCCCCC","0","",          "",              ], // empty slot
-["13", "Exam Preparation",       "#DDE3FC","0","",    "",     ],
+["13", "Exam Preparation",       "#CCCCCC","0","",    "",     ],
 ["14", "Teams Q&amp;A",       "#CCDFFF","0","",    "",     ],
 ["15", "<br/><div align='center' style='color:#777777'>REDUCED<br/>CONTENT<br/>LOAD</div>",   "#CCCCCC","0","",          "",              ], // empty slot
 ["16", "Live Session:",        "#DDE3FC","0","",    "",     ],
@@ -304,7 +304,7 @@ var activities = [
 ["9",  "",                   "",                            "", "", "0", "1"],
 ["9",  "",                   "",                            "", "", "0", "1"],
 ["9",  "",                   "",                            "", "", "0", "1"],
-["9",  "",                   "",                            "", "", "0", "1"],
+["10",  "",                   "",                            "", "", "0", "1"],
 ["10",  "",                   "",                            "", "", "0", "1"],
 ["10",  "",                   "",                            "", "", "0", "1"],
 ["10",  "",                   "",                            "", "", "0", "1"],
