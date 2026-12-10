@@ -29,7 +29,7 @@ var categories = [
 ["10","Blue Feedback","#8bb5d2","0","","",],
 ["11","Lecture","#CCCFFF","0","","Materials",],
 ["12","Bonus Material","#94e5bf","0","","Material",],
-["13","Guest Lecture","#CCCFFF","0","","Materials",],
+["13","Guest Lecture","#CCCFFF","0","Lecture Recording","Materials",],
 
 ];
 
@@ -123,7 +123,7 @@ const activities = [
 ["0","","","https://uob-coms10016.github.io/2026/","","0","0",],
 ["0","","","https://uob-coms10016.github.io/2026/","","0","0",],
 ["0","","","https://uob-coms10016.github.io/2026/","","0","0",],
-["13","Tues 15:00-16:00<br/>CHEM BLDG LT1","Why FP Matters in Financial Markets","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/code/Why-FP-Matters-in-Financial-Markets-Outline.pdf","","181","1",],
+["13","Tues 15:00-16:00<br/>CHEM BLDG LT1","Functional Programming in Financial Markets","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/code/Why-FP-Matters-in-Financial-Markets-Outline.pdf","https://youtu.be/ggXHeP8vyKA","181","1",],
 ["0","","","https://uob-coms10016.github.io/2026/","","0","0",],
 ["7","(optional)","Sheet of Death","https://www.ole.bris.ac.uk/bbcswebdav/courses/COMS10016_2026_TB-1/content/functional/sheets/sheetBonus4.pdf","","182","4",],
 ["0","","","https://uob-coms10016.github.io/2026/","","0","0",],

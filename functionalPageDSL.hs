@@ -607,12 +607,12 @@ functionalPage =
     -- Week 12/revision week
     [
       Entry
-        { title = "Why FP Matters in Financial Markets",
+        { title = "Functional Programming in Financial Markets",
           spec =
             GuestLecture
               { slot = Other "Tues 15:00-16:00<br/>CHEM BLDG LT1",
                 slidesFile' = Right (BBCode "Why-FP-Matters-in-Financial-Markets-Outline.pdf"),
-                lectureRecording = Nothing -- "https://mediasite.bris.ac.uk/Mediasite/Play/41f1261416714e4cb705dba6674ed55e1d"
+                lectureRecording = Just "https://youtu.be/ggXHeP8vyKA" -- "https://mediasite.bris.ac.uk/Mediasite/Play/41f1261416714e4cb705dba6674ed55e1d"
               },
           materials =
             [ code "Why-FP-Matters-in-Financial-Markets-Outline.pdf"
@@ -880,6 +880,9 @@ entryToActivity catDict entry@(Entry {title, spec, materials}) =
       slidesURL = case spec of
         Coursework {submissionLink} -> submissionLink
         Lecture {lectureRecording} -> case lectureRecording of
+          Just revVid -> revVid
+          _ -> ""
+        GuestLecture {lectureRecording} -> case lectureRecording of
           Just revVid -> revVid
           _ -> ""
         _ -> "",
