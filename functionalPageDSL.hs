@@ -578,8 +578,8 @@ functionalPage =
           spec =
             Lecture
               { slot = Second,
-                slidesFile' = Left "2026-12-04",
-                lectureRecording = Nothing -- Just "https://"
+                slidesFile' = Right (External $ noteLink "fp-interactive-mock-answers.pdf"),
+                lectureRecording = Just "https://mediasite.bris.ac.uk/Mediasite/Play/b89711c3a9364b9dab4a9fe2782eab471d"
               },
           materials =
             [ external "Interactive mock (account needed)" "https://wayground.com/activity/admin/quiz/65731f8e780ba044074ccc9b"
